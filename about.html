@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>About Us | Badminton 3D - The Future of the Game</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Inter:wght@100..900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2bee6c",
+                        "secondary": "#111813",
+                        "background-light": "#f8fafc",
+                        "background-dark": "#0f172a",
+                    },
+                    fontFamily: {
+                        "display": ["Outfit", "sans-serif"],
+                        "body": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "2xl": "1.5rem", "3xl": "2rem" },
+                    animation: {
+                        'float': 'floating 6s ease-in-out infinite',
+                        'pulse-glow': 'pulse-glow 4s ease-in-out infinite',
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        :root {
+            --primary-glow: rgba(43, 238, 108, 0.4);
+            --transition-smooth: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-attachment: fixed;
+        }
+
+        h1,
+        h2,
+        h3,
+        .font-display {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Noise & Grain Overlay */
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("https://grainy-gradients.vercel.app/noise.svg");
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Complex Grid Background */
+        .grid-bg {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(circle at center, black, transparent 80%);
+            -webkit-mask-image: radial-gradient(circle at center, black, transparent 80%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .dark .grid-bg {
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.4);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        /* Ambient Background Glows */
+        .glow-blob {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.2;
+            z-index: -1;
+            pointer-events: none;
+            animation: move-blob 20s infinite alternate;
+        }
+
+        @keyframes move-blob {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            100% {
+                transform: translate(100px, 50px) scale(1.1);
+            }
+        }
+
+        .blob-1 {
+            background: #2bee6c;
+            top: -10%;
+            left: -10%;
+        }
+
+        .blob-2 {
+            background: #3b82f6;
+            bottom: 10%;
+            right: -5%;
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            background: #a855f7;
+            top: 40%;
+            left: 30%;
+            opacity: 0.1;
+        }
+
+        /* Floating Geometric Shapes */
+        .shape {
+            position: absolute;
+            background: linear-gradient(45deg, rgba(43, 238, 108, 0.1), rgba(59, 130, 246, 0.1));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 20%;
+            z-index: -1;
+            animation: float-shape 15s infinite linear;
+        }
+
+        @keyframes float-shape {
+            from {
+                transform: rotate(0deg) translate(0, 0);
+            }
+
+            to {
+                transform: rotate(360deg) translate(20px, 20px);
+            }
+        }
+
+        /* Marquee Background */
+        .bg-marquee {
+            position: absolute;
+            top: 20%;
+            left: 0;
+            width: 100%;
+            font-size: 15rem;
+            font-weight: 900;
+            color: rgba(0, 0, 0, 0.02);
+            white-space: nowrap;
+            display: flex;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .dark .bg-marquee {
+            color: rgba(255, 255, 255, 0.01);
+        }
+
+        /* Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: var(--transition-smooth);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #1e293b 0%, #2bee6c 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .dark .text-gradient {
+            background: linear-gradient(135deg, #f8fafc 30%, #2bee6c 100%);
+        }
+
+        /* Scroll Progress */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(to right, #2bee6c, #3b82f6);
+            z-index: 1000;
+            box-shadow: 0 0 20px rgba(43, 238, 108, 0.5);
+        }
+
+        /* Magnet Button Effect */
+        .magnet-btn {
+            transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        /* Custom Cursors and Scrollbar skipped for brevity */
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-200 transition-colors duration-500 overflow-x-hidden">
+    <div class="noise"></div>
+    <div class="grid-bg"></div>
+
+    <!-- Floating Background Shapes -->
+    <div class="shape h-32 w-32 top-1/4 left-10" style="animation-duration: 25s"></div>
+    <div class="shape h-48 w-48 bottom-1/4 right-20" style="animation-delay: -5s; border-radius: 50%;"></div>
+    <div class="shape h-20 w-20 top-2/3 left-1/4" style="animation-duration: 18s"></div>
+
+    <div id="scroll-progress"></div>
+
+    <!-- Ambient Decor -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+        <div class="glow-blob blob-1"></div>
+        <div class="glow-blob blob-2"></div>
+        <div class="glow-blob blob-3"></div>
+    </div>
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-[100] w-full glass border-b transition-all duration-300 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div
+                    class="text-primary bg-secondary/10 dark:bg-white/10 p-2 rounded-xl group-hover:rotate-[360deg] transition-transform duration-700">
+                    <span class="material-symbols-outlined text-3xl">sports_tennis</span>
+                </div>
+                <h2 class="text-2xl font-black tracking-tight dark:text-white">Badminton<span
+                        class="text-primary">3D</span></h2>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-10">
+                <a href="index.html" class="text-sm font-semibold hover:text-primary transition-colors">Home</a>
+                <a href="court.html" class="text-sm font-semibold hover:text-primary transition-colors">Courts</a>
+                <a href="shop.html" class="text-sm font-semibold hover:text-primary transition-colors">Shop</a>
+                <a href="about.html" class="text-sm font-bold text-primary">About</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <a href="court.html"
+                    class="hidden sm:flex h-11 px-7 items-center justify-center bg-primary text-secondary font-bold rounded-full shadow-[0_10px_20px_rgba(43,238,108,0.3)] hover:scale-105 transition-all magnet-btn">
+                    Book Court
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Architectural Hero Section -->
+        <section class="relative min-h-[90vh] flex items-center justify-center pt-24 pb-16 px-6 overflow-hidden">
+            <!-- Decorative Large Background Text -->
+            <div
+                class="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
+                <span
+                    class="text-[22vw] font-black text-slate-100 dark:text-white/[0.02] leading-none whitespace-nowrap -rotate-6 translate-y-12">BADMINTON
+                    3D</span>
+            </div>
+
+            <div class="max-w-7xl mx-auto w-full relative z-10 text-center">
+                <div
+                    class="reveal inline-flex items-center gap-3 px-6 py-2 rounded-full glass border border-primary/20 text-primary text-xs font-bold uppercase tracking-[0.2em] mb-12">
+                    <span class="flex h-2 w-2 rounded-full bg-primary animate-pulse"></span>
+                    Innovation in Motion
+                </div>
+
+                <h1 class="reveal text-7xl md:text-[9.5rem] font-black leading-[0.8] tracking-tighter mb-10">
+                    WE ARE THE <br />
+                    <span class="text-gradient">NEW STANDARD.</span>
+                </h1>
+
+                <div class="reveal flex flex-col items-center gap-12" style="transition-delay: 0.2s">
+                    <p class="text-xl md:text-2xl text-slate-500 dark:text-slate-400 max-w-2xl leading-relaxed mx-auto">
+                        Merging high-performance physics with award-winning design to create the ultimate arena for the
+                        global badminton community.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center gap-8">
+                        <a href="#story-section"
+                            class="group relative h-16 px-12 flex items-center justify-center bg-primary text-secondary font-black rounded-2xl transition-all hover:scale-105 active:scale-95 overflow-hidden magnet-btn">
+                            <span class="relative z-10">THE MISSION</span>
+                            <div
+                                class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform">
+                            </div>
+                        </a>
+                        <a href="court.html"
+                            class="group h-16 px-12 flex items-center justify-center glass border border-slate-200 dark:border-white/10 rounded-2xl font-bold transition-all hover:bg-secondary hover:text-white dark:hover:bg-primary dark:hover:text-secondary magnet-btn">
+                            LIVE COURTS
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Floating Decor -->
+                <div class="mt-24 relative w-full h-32 flex justify-center items-center reveal"
+                    style="transition-delay: 0.4s">
+                    <div class="mouse-scroll"></div>
+                    <div
+                        class="absolute -bottom-16 left-1/2 -translate-x-1/2 text-xs font-bold uppercase tracking-widest opacity-40">
+                        Begin Exploration</div>
+                </div>
+            </div>
+
+            <!-- Absolute Positioned Decorative Image / Blobs -->
+            <div class="absolute top-1/4 -left-20 w-80 h-80 bg-primary/20 blur-[120px] animate-pulse"></div>
+            <div class="absolute bottom-1/4 -right-20 w-80 h-80 bg-blue-500/20 blur-[120px] animate-pulse"
+                style="animation-delay: 1.5s;"></div>
+        </section>
+
+        <!-- Stats Grid -->
+        <section class="py-24 bg-secondary text-white relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10"
+                style="background-image: radial-gradient(#2bee6c 1px, transparent 1px); background-size: 40px 40px;">
+            </div>
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-12 text-center relative z-10">
+                <div class="reveal" style="transition-delay: 0.1s">
+                    <h3 class="text-5xl font-black text-primary mb-2">15+</h3>
+                    <p class="text-sm font-bold uppercase tracking-widest opacity-60">Pro Courts</p>
+                </div>
+                <div class="reveal" style="transition-delay: 0.2s">
+                    <h3 class="text-5xl font-black text-primary mb-2">24/7</h3>
+                    <p class="text-sm font-bold uppercase tracking-widest opacity-60">Instant Access</p>
+                </div>
+                <div class="reveal" style="transition-delay: 0.3s">
+                    <h3 class="text-5xl font-black text-primary mb-2">10k+</h3>
+                    <p class="text-sm font-bold uppercase tracking-widest opacity-60">Gear Sold</p>
+                </div>
+                <div class="reveal" style="transition-delay: 0.4s">
+                    <h3 class="text-5xl font-black text-primary mb-2">4.9/5</h3>
+                    <p class="text-sm font-bold uppercase tracking-widest opacity-60">Rating</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Philosophy (Why We Exist) -->
+        <section id="story-section" class="py-32 px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row gap-16 items-end mb-20 reveal">
+                    <div class="flex-1">
+                        <h2 class="text-5xl font-black mb-6">Our Philosophy</h2>
+                        <p class="text-xl text-slate-500 dark:text-slate-400 max-w-2xl leading-relaxed">
+                            We believe that sport is the universal language of human connection. Our platform doesn't
+                            just rent space; it fosters growth, competition, and lifelong friendships.
+                        </p>
+                    </div>
+                    <div class="hidden md:block h-[2px] flex-1 bg-slate-200 dark:bg-white/10 mb-8"></div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Philosophy Card 1 -->
+                    <div class="group relative p-10 rounded-3xl glass border border-slate-200 hover:border-primary/50 transition-all duration-500 reveal"
+                        style="transition-delay: 0.1s">
+                        <div
+                            class="h-16 w-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-8 group-hover:scale-110 group-hover:bg-primary group-hover:text-secondary transition-all">
+                            <span class="material-symbols-outlined text-4xl">diversity_3</span>
+                        </div>
+                        <h3 class="text-2xl font-black mb-4">Inclusive Play</h3>
+                        <p class="text-slate-500 dark:text-slate-400 leading-relaxed">From first-time swingers to
+                            pro-level smashers, every player has a home on our courts.</p>
+                    </div>
+                    <!-- Philosophy Card 2 -->
+                    <div class="group relative p-10 rounded-3xl glass border border-slate-200 hover:border-primary/50 transition-all duration-500 reveal"
+                        style="transition-delay: 0.2s">
+                        <div
+                            class="h-16 w-16 bg-blue-500/10 rounded-2xl flex items-center justify-center text-blue-500 mb-8 group-hover:scale-110 group-hover:bg-blue-500 group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined text-4xl">bolt</span>
+                        </div>
+                        <h3 class="text-2xl font-black mb-4">Smart Tech</h3>
+                        <p class="text-slate-500 dark:text-slate-400 leading-relaxed">Using AI and IOT to track
+                            performance and simplify the booking journey.</p>
+                    </div>
+                    <!-- Philosophy Card 3 -->
+                    <div class="group relative p-10 rounded-3xl glass border border-slate-200 hover:border-primary/50 transition-all duration-500 reveal"
+                        style="transition-delay: 0.3s">
+                        <div
+                            class="h-16 w-16 bg-accent-purple/10 rounded-2xl flex items-center justify-center text-accent-purple mb-8 group-hover:scale-110 group-hover:bg-accent-purple group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined text-4xl">eco</span>
+                        </div>
+                        <h3 class="text-2xl font-black mb-4">Green Impact</h3>
+                        <p class="text-slate-500 dark:text-slate-400 leading-relaxed">Sustainable facility management
+                            and eco-friendly court materials.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Squad (Team) -->
+        <section id="team-section" class="py-32 bg-slate-50 dark:bg-slate-900/50 px-6 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-20 reveal">
+                    <h2 class="text-5xl font-black mb-6">The Architects of Play</h2>
+                    <p class="text-xl text-slate-500 dark:text-slate-400 max-w-xl mx-auto">The world-class team bringing
+                        digital innovation to physical courts.</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Team Member -->
+                    <div class="team-card group reveal" style="transition-delay: 0.1s">
+                        <div class="relative rounded-3xl overflow-hidden aspect-[3/4] mb-6">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBILl1VbKquqcEejSL9gfIN6sN6MBFufxPZF695rbLEYxa3raHklCeL5eRfQwo11KHekTb-Z4N3xvX4dAB-cm3DGVSOAfBWatvNgSCM-MesmtoaaXtV_3tpBOQwL2jcWu0C8sJ4yN1mW0Du40raegwZN3ke923D8Ol4zBOIHjMzceDK69bC000ffR-KG-H3GSHqu90NIjFhr5JPTfCbTw1Iknv9bDDkTDXFqeJEsD7ZK9bCG7lY9YB5-XLYpNhIesIbRKysMrE79MX0"
+                                class="team-card-img w-full h-full object-cover" />
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-8">
+                                <div class="flex gap-4">
+                                    <div
+                                        class="h-10 w-10 glass rounded-lg flex items-center justify-center hover:bg-primary transition-colors hover:text-secondary">
+                                        <span class="material-symbols-outlined text-sm">alternate_email</span>
+                                    </div>
+                                    <div
+                                        class="h-10 w-10 glass rounded-lg flex items-center justify-center hover:bg-primary transition-colors hover:text-secondary">
+                                        <span class="material-symbols-outlined text-sm">share</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <h4 class="text-2xl font-black">Sarah Chen</h4>
+                        <p class="text-primary font-bold uppercase tracking-widest text-xs">Founder & CEO / Visionary
+                        </p>
+                    </div>
+                    <!-- Repeat for other members with same structure and varied delays -->
+                    <div class="team-card group reveal" style="transition-delay: 0.2s">
+                        <div class="relative rounded-3xl overflow-hidden aspect-[3/4] mb-6">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvQR7UQEPI-EaPUrpqA--c3t3o8vBBM5FVirdjpQsOXq5eiIB8fW-f5zCBx_HBYpX-gaQRhh5FuHOE8YetYP2QAHKECi-dw1UlHZaot6XLO3Zh4fy-MaxcdrYftycdMmpFfE1qt38tulz8TQ8nT2oL7ByGNnxzKmnFGie_YQcv5msCZo0Xr8fc5-v6iebYLmr8hUk45GK7QL-33c6srGTQk-T6OYtx2WDUzc3OhnCe8tII-ZntTEpbRrJ-rkJUM_N1XWnyl1bDSITp"
+                                class="team-card-img w-full h-full object-cover" />
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-8">
+                                <div class="flex gap-4">
+                                    <div
+                                        class="h-10 w-10 glass rounded-lg flex items-center justify-center hover:bg-primary transition-colors hover:text-secondary text-white">
+                                        <span class="material-symbols-outlined text-sm">alternate_email</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <h4 class="text-2xl font-black">Mike Ross</h4>
+                        <p class="text-primary font-bold uppercase tracking-widest text-xs">Head Coach / Strategy</p>
+                    </div>
+                    <!-- Jenny Kim -->
+                    <div class="team-card group reveal" style="transition-delay: 0.3s">
+                        <div class="relative rounded-3xl overflow-hidden aspect-[3/4] mb-6">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVn544kKKgM9hagPPRgA_vL7T3NuvjqtrESZi6mkvTVD2nn0SDeyCXqFzp8rkRQxbwvDQSR9p9OsIMHfZOwzup9uPdOQeSeR2j24EoYYPP8LlumcANYl78x5zJ-dTj9vH8raI3Y2vMvQTRJclb5s-Fud4AcyNOcKU02mwUpTubDvWuKinQOCEoyA9HZCq6n9E9QY7zUEhkgw9riAnp9lkdLF-jfCTvSqo6EkRBjorxf_3rG2ScieMhPRHB7JXbbYPKF7RJkvnXr_Kg"
+                                class="team-card-img w-full h-full object-cover" />
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-8">
+                                <div class="flex gap-4">
+                                    <div
+                                        class="h-10 w-10 glass rounded-lg flex items-center justify-center hover:bg-primary transition-colors hover:text-secondary text-white">
+                                        <span class="material-symbols-outlined text-sm">alternate_email</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <h4 class="text-2xl font-black">Jenny Kim</h4>
+                        <p class="text-primary font-bold uppercase tracking-widest text-xs">Operations / Tech</p>
+                    </div>
+                    <!-- David Liu -->
+                    <div class="team-card group reveal" style="transition-delay: 0.4s">
+                        <div class="relative rounded-3xl overflow-hidden aspect-[3/4] mb-6">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuABLzIH486Nf6THMazj6Xs9odEjVQHtYlFfWFRPeE44M9i7PWCViDg0RcCb4JJZ8Wa1_r1DkKkk-R8QN6XHzK-QDa1SUA6QIT15downfEXD00Og66igwK_4TjkMt6vJlheUfWkGE6neg2k0LCg__xQWFVBgyR-J2aTFfPuPdR_O_FqpMEuCAIadoItHiS_fa_mxnSIyndLMNzYabKuwxyQh98fvHbiyh3xb76fnwmXN0hGByjyeV7y2EvgAQwuWp51cc2IKZ_e6nwBX"
+                                class="team-card-img w-full h-full object-cover" />
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-8">
+                                <div class="flex gap-4">
+                                    <div
+                                        class="h-10 w-10 glass rounded-lg flex items-center justify-center hover:bg-primary transition-colors hover:text-secondary text-white">
+                                        <span class="material-symbols-outlined text-sm">alternate_email</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <h4 class="text-2xl font-black">David Liu</h4>
+                        <p class="text-primary font-bold uppercase tracking-widest text-xs">Gear Guru / Design</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="py-32 px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-5xl font-black mb-6 italic">Support Hub</h2>
+                    <p class="text-slate-500 dark:text-slate-400">Everything you need to know about our ecosystem.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <details class="group glass p-2 rounded-3xl border border-slate-200 dark:border-white/5 reveal"
+                        open>
+                        <summary
+                            class="flex items-center justify-between p-6 cursor-pointer list-none font-bold text-xl">
+                            Booking Policy
+                            <span
+                                class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180 text-primary">expand_more</span>
+                        </summary>
+                        <div class="px-6 pb-6 text-slate-500 dark:text-slate-400 leading-relaxed">
+                            All courts can be booked via our 3D interface or mobile app. We offer a 24-hour full refund
+                            period for all standard rentals.
+                        </div>
+                    </details>
+
+                    <details class="group glass p-2 rounded-3xl border border-slate-200 dark:border-white/5 reveal"
+                        style="transition-delay: 0.1s">
+                        <summary
+                            class="flex items-center justify-between p-6 cursor-pointer list-none font-bold text-xl">
+                            Expert Coaching
+                            <span
+                                class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180 text-primary">expand_more</span>
+                        </summary>
+                        <div class="px-6 pb-6 text-slate-500 dark:text-slate-400 leading-relaxed">
+                            We offer tiered coaching packages from International masters Sarah and Mike. Sessions range
+                            from intensive 1-on-1s to social clinics.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Next-Gen Reach Out Section -->
+        <section class="py-40 px-6 bg-slate-50 dark:bg-slate-900/40 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-5 gap-24 relative z-10">
+                <!-- Large Info Panel -->
+                <div class="lg:col-span-2 reveal">
+                    <div class="h-1 bg-primary w-24 mb-12"></div>
+                    <h2 class="text-8xl font-black leading-[0.8] mb-12 italic opacity-10 dark:opacity-20 select-none">
+                        REACH<br />OUT.</h2>
+                    <h3 class="text-5xl font-black mb-10 leading-tight">Bring Your Game<br />to the <span
+                            class="text-primary italic">Next Level.</span></h3>
+
+                    <div class="space-y-12">
+                        <div class="group flex gap-8 reveal" style="transition-delay: 0.1s">
+                            <div
+                                class="h-16 w-16 glass rounded-2xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-secondary transition-all shrink-0">
+                                <span class="material-symbols-outlined text-4xl">stadium</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-black mb-2">The Studio</h4>
+                                <p class="text-slate-500 dark:text-slate-400">123 Smash Blvd, Innovation
+                                    District<br />Los Angeles, CA 90210</p>
+                            </div>
+                        </div>
+                        <div class="group flex gap-8 reveal" style="transition-delay: 0.2s">
+                            <div
+                                class="h-16 w-16 glass rounded-2xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-secondary transition-all shrink-0">
+                                <span class="material-symbols-outlined text-4xl">alternate_email</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-black mb-2">Digital Serve</h4>
+                                <p class="text-slate-500 dark:text-slate-400">hq@badminton3d.com</p>
+                                <p class="text-slate-500 dark:text-slate-400">+1 (555) 900-SMASH</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sleek Interactive Form -->
+                <div class="lg:col-span-3 reveal" style="transition-delay: 0.3s">
+                    <div
+                        class="glass p-12 md:p-16 rounded-[3rem] border border-slate-200 dark:border-white/5 shadow-2xl bg-white/40 dark:bg-slate-800/20">
+                        <form class="grid gap-12">
+                            <div class="grid md:grid-cols-2 gap-12">
+                                <div class="relative group">
+                                    <input type="text" required
+                                        class="w-full bg-transparent border-b-2 border-slate-200 dark:border-white/10 py-4 outline-none transition-all focus:border-primary peer text-lg font-bold" />
+                                    <label
+                                        class="absolute left-0 top-4 text-slate-400 pointer-events-none transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:font-black peer-focus:text-primary peer-valid:-top-4 peer-valid:text-xs text-xs font-bold uppercase tracking-widest">YOUR
+                                        NAME</label>
+                                </div>
+                                <div class="relative group">
+                                    <input type="email" required
+                                        class="w-full bg-transparent border-b-2 border-slate-200 dark:border-white/10 py-4 outline-none transition-all focus:border-primary peer text-lg font-bold" />
+                                    <label
+                                        class="absolute left-0 top-4 text-slate-400 pointer-events-none transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:font-black peer-focus:text-primary peer-valid:-top-4 peer-valid:text-xs text-xs font-bold uppercase tracking-widest">EMAIL
+                                        ADDRESS</label>
+                                </div>
+                            </div>
+                            <div class="relative group">
+                                <select
+                                    class="w-full bg-transparent border-b-2 border-slate-200 dark:border-white/10 py-4 outline-none transition-all focus:border-primary text-lg font-bold appearance-none">
+                                    <option class="bg-white dark:bg-slate-900 border-none">General Inquiry</option>
+                                    <option class="bg-white dark:bg-slate-900 border-none">Partnership</option>
+                                    <option class="bg-white dark:bg-slate-900 border-none">Court Licensing</option>
+                                </select>
+                                <label
+                                    class="absolute left-0 -top-4 text-xs font-black text-slate-400 uppercase tracking-widest">CHOOSE
+                                    SUBJECT</label>
+                            </div>
+                            <div class="relative group">
+                                <textarea required rows="4"
+                                    class="w-full bg-transparent border-b-2 border-slate-200 dark:border-white/10 py-4 outline-none transition-all focus:border-primary peer text-lg font-bold resize-none"></textarea>
+                                <label
+                                    class="absolute left-0 top-4 text-slate-400 pointer-events-none transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:font-black peer-focus:text-primary peer-valid:-top-4 peer-valid:text-xs text-xs font-bold uppercase tracking-widest">DESCRIBE
+                                    YOUR VISION</label>
+                            </div>
+
+                            <button type="submit"
+                                class="h-20 w-full bg-secondary dark:bg-primary text-white dark:text-secondary rounded-2xl flex items-center justify-between px-10 group hover:gap-12 transition-all overflow-hidden magnet-btn lg:mt-6">
+                                <span class="text-xl font-black">DROP THE SERVE</span>
+                                <span
+                                    class="material-symbols-outlined text-4xl group-hover:translate-x-4 transition-transform">arrow_forward</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Simple & Modern -->
+    <footer class="py-20 border-t border-slate-200 dark:border-white/5 bg-white dark:bg-background-dark">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-black mb-8">Badminton<span class="text-primary">3D</span></h2>
+            <div class="flex justify-center gap-10 mb-12">
+                <a href="#" class="font-bold hover:text-primary transition-colors">Instagram</a>
+                <a href="#" class="font-bold hover:text-primary transition-colors">X / Twitter</a>
+                <a href="#" class="font-bold hover:text-primary transition-colors">LinkedIn</a>
+            </div>
+            <p class="text-slate-400 text-sm">© 2024 Badminton3D Global. Designed for performance.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Scroll Progress
+            window.addEventListener('scroll', () => {
+                const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+                document.getElementById('scroll-progress').style.width = scrolled + '%';
+            });
+
+            // Reveal Animation
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('active');
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // Magnet Buttons
+            const magnetBtns = document.querySelectorAll('.magnet-btn');
+            magnetBtns.forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = (e.clientX - rect.left - rect.width / 2) * 0.4;
+                    const y = (e.clientY - rect.top - rect.height / 2) * 0.4;
+                    btn.style.transform = `translate(${x}px, ${y}px)`;
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = `translate(0px, 0px)`;
+                });
+            });
+
+            // Parallax Tilt for Cards
+            const cards = document.querySelectorAll('.team-card, .philosophy-card');
+            cards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = (e.clientX - rect.left - rect.width / 2) / 15;
+                    const y = (e.clientY - rect.top - rect.height / 2) / 15;
+                    card.style.transform = `perspective(1000px) rotateY(${x}deg) rotateX(${-y}deg) scale(1.02)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = `perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1)`;
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

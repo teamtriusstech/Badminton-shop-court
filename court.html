@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Badminton 3D - Court Rental</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2bee6c",
+                        "secondary": "#111813",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Modern Design System Tokens */
+        :root {
+            --primary-glow: rgba(43, 238, 108, 0.4);
+            --transition-smooth: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .court-card {
+            transition: var(--transition-smooth);
+        }
+
+        .court-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .time-slot:checked+label {
+            background-color: #2bee6c;
+            border-color: #2bee6c;
+            color: #111813;
+            font-weight: 800;
+            transform: scale(1.05);
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .court-radio:checked+div {
+            border-color: #2bee6c;
+            background-color: rgba(43, 238, 108, 0.05);
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        /* Reveal Effects */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition-smooth);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #2bee6c 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Hide scrollbar for clean horizontal scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(43, 238, 108, 0.3);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2bee6c;
+        }
+
+        /* Scroll Progress */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(to right, #2bee6c, #3b82f6);
+            z-index: 100;
+            transition: width 0.1s ease-out;
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        /* 3D Tilt */
+        .tilt-card {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            transition: transform 0.1s ease-out;
+        }
+
+        /* Magnet Button */
+        .magnet-btn {
+            transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111813] antialiased overflow-x-hidden">
+    <div id="scroll-progress"></div>
+    <!-- Navbar -->
+    <header
+        class="sticky top-0 z-50 w-full backdrop-blur-md bg-white/80 border-b border-gray-200 dark:border-gray-800 dark:bg-background-dark/80">
+        <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2 group">
+                    <div
+                        class="text-primary bg-secondary/5 p-1.5 rounded-lg dark:bg-white/10 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-3xl">sports_tennis</span>
+                    </div>
+                    <h2 class="text-xl font-bold tracking-tight text-secondary dark:text-white">Badminton<span
+                            class="text-primary">3D</span></h2>
+                </a>
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex gap-8 items-center">
+                    <a class="reveal text-sm font-medium text-gray-700 hover:text-primary transition-colors dark:text-gray-300"
+                        style="transition-delay: 0.1s" href="index.html">Home</a>
+                    <a class="reveal text-sm font-bold text-primary transition-colors" style="transition-delay: 0.2s"
+                        href="court.html">Courts</a>
+                    <a class="reveal text-sm font-medium text-gray-700 hover:text-primary transition-colors dark:text-gray-300"
+                        style="transition-delay: 0.3s" href="shop.html">Shop</a>
+                    <a class="reveal text-sm font-medium text-gray-700 hover:text-primary transition-colors dark:text-gray-300"
+                        style="transition-delay: 0.4s" href="about.html">About</a>
+                </nav>
+                <!-- Buttons -->
+                <div class="flex items-center gap-3">
+                    <button
+                        class="hidden sm:flex items-center justify-center h-10 px-5 text-sm font-bold bg-gray-100 hover:bg-gray-200 text-secondary rounded-lg transition-colors dark:bg-white/10 dark:text-white dark:hover:bg-white/20">
+                        Log In
+                    </button>
+                    <a href="court.html"
+                        class="flex items-center justify-center h-10 px-5 text-sm font-bold bg-primary hover:bg-primary/90 text-secondary rounded-lg shadow-lg shadow-primary/30 transition-all hover:scale-105">
+                        Book Court
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Main Content -->
+    <main class="flex-grow">
+        <div class="px-4 md:px-10 lg:px-40 flex justify-center py-8">
+            <div class="layout-content-container flex flex-col max-w-[1200px] flex-1 gap-8">
+                <!-- Page Heading -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 reveal">
+                    <div class="flex flex-col gap-2">
+                        <h1
+                            class="text-[#111813] dark:text-white text-4xl md:text-5xl font-black leading-tight tracking-[-0.033em]">
+                            Book Your <span class="text-gradient">Court</span></h1>
+                        <p class="text-[#61896f] text-lg font-normal">Select a court, pick your time, and get ready to
+                            play.</p>
+                    </div>
+                    <!-- Date Picker -->
+                    <div class="relative">
+                        <input type="date" id="booking-date"
+                            class="peer absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" />
+                        <div
+                            class="flex items-center gap-2 bg-white px-4 py-2 rounded-xl shadow-sm border border-gray-100 dark:bg-white/5 dark:border-white/10 peer-focus:ring-2 peer-focus:ring-primary transition-all">
+                            <span class="material-symbols-outlined text-primary dark:text-primary">calendar_month</span>
+                            <div class="flex flex-col">
+                                <span class="text-xs text-[#61896f] font-medium uppercase tracking-wider">Select
+                                    Date</span>
+                                <span id="display-date" class="text-sm font-bold dark:text-white">Today</span>
+                            </div>
+                            <span
+                                class="material-symbols-outlined text-secondary dark:text-white ml-2">expand_more</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Two Column Layout -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Left Column: Court Visualizer & Schedule (8 cols) -->
+                    <div class="lg:col-span-8 flex flex-col gap-8">
+                        <!-- Visual Court Map / Selector -->
+                        <div class="reveal bg-white dark:bg-white/5 rounded-3xl p-6 shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-[#f0f4f2] dark:border-white/10"
+                            style="transition-delay: 0.1s">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="font-bold text-lg dark:text-white">Interactive Court Map</h3>
+                                <div class="flex gap-2 text-xs font-medium">
+                                    <span class="flex items-center gap-1 dark:text-gray-400"><span
+                                            class="w-2 h-2 rounded-full bg-primary"></span> Available</span>
+                                    <span class="flex items-center gap-1 dark:text-gray-400"><span
+                                            class="w-2 h-2 rounded-full bg-gray-300"></span> Booked</span>
+                                </div>
+                            </div>
+                            <!-- "3D" CSS Grid Map Representation -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 relative">
+                                <!-- Court A -->
+                                <label class="cursor-pointer group relative">
+                                    <input checked="" class="court-radio sr-only" name="court_selection" type="radio"
+                                        value="court_a" />
+                                    <div
+                                        class="court-card h-40 rounded-xl border-2 border-transparent bg-gray-50 flex flex-col items-center justify-center relative overflow-hidden group-hover:bg-gray-100 transition-colors">
+                                        <!-- Floor Pattern Background -->
+                                        <div class="absolute inset-0 opacity-10"
+                                            style="background-image: radial-gradient(#61896f 1px, transparent 1px); background-size: 10px 10px;">
+                                        </div>
+                                        <div
+                                            class="absolute inset-x-0 bottom-0 h-1 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-left">
+                                        </div>
+                                        <span
+                                            class="material-symbols-outlined text-4xl text-[#61896f] mb-2 group-hover:text-primary transition-colors">grid_view</span>
+                                        <span class="font-bold text-lg z-10">Court A (Pro)</span>
+                                        <span class="text-xs text-[#61896f] z-10">₹1200/hr • Wooden</span>
+                                        <!-- Active Badge -->
+                                        <div class="absolute top-2 right-2 hidden group-has-[:checked]:block">
+                                            <span class="material-symbols-outlined text-primary">check_circle</span>
+                                        </div>
+                                    </div>
+                                </label>
+                                <!-- Court B -->
+                                <label class="cursor-pointer group relative">
+                                    <input class="court-radio sr-only" name="court_selection" type="radio"
+                                        value="court_b" />
+                                    <div
+                                        class="court-card h-40 rounded-xl border-2 border-transparent bg-gray-50 flex flex-col items-center justify-center relative overflow-hidden group-hover:bg-gray-100 transition-colors">
+                                        <div class="absolute inset-0 opacity-10"
+                                            style="background-image: radial-gradient(#61896f 1px, transparent 1px); background-size: 10px 10px;">
+                                        </div>
+                                        <span
+                                            class="material-symbols-outlined text-4xl text-[#61896f] mb-2 group-hover:text-primary transition-colors">grid_view</span>
+                                        <span class="font-bold text-lg z-10">Court B (Standard)</span>
+                                        <span class="text-xs text-[#61896f] z-10">₹800/hr • Synthetic</span>
+                                        <div class="absolute top-2 right-2 hidden group-has-[:checked]:block">
+                                            <span class="material-symbols-outlined text-primary">check_circle</span>
+                                        </div>
+                                    </div>
+                                </label>
+                                <!-- Court C -->
+                                <label class="cursor-pointer group relative">
+                                    <input class="court-radio sr-only" name="court_selection" type="radio"
+                                        value="court_c" />
+                                    <div
+                                        class="court-card h-40 rounded-xl border-2 border-transparent bg-gray-50 flex flex-col items-center justify-center relative overflow-hidden group-hover:bg-gray-100 transition-colors">
+                                        <div class="absolute inset-0 opacity-10"
+                                            style="background-image: radial-gradient(#61896f 1px, transparent 1px); background-size: 10px 10px;">
+                                        </div>
+                                        <span
+                                            class="material-symbols-outlined text-4xl text-[#61896f] mb-2 group-hover:text-primary transition-colors">grid_view</span>
+                                        <span class="font-bold text-lg z-10">Court C (Standard)</span>
+                                        <span class="text-xs text-[#61896f] z-10">₹800/hr • Synthetic</span>
+                                        <div class="absolute top-2 right-2 hidden group-has-[:checked]:block">
+                                            <span class="material-symbols-outlined text-primary">check_circle</span>
+                                        </div>
+                                    </div>
+                                </label>
+                                <!-- Court D (Booked) -->
+                                <div
+                                    class="h-40 rounded-xl border border-transparent bg-gray-100 flex flex-col items-center justify-center relative overflow-hidden opacity-60 cursor-not-allowed">
+                                    <div class="absolute inset-0 bg-gray-200/50"></div>
+                                    <span class="material-symbols-outlined text-4xl text-gray-400 mb-2">lock</span>
+                                    <span class="font-bold text-lg text-gray-400 z-10">Court D (Training)</span>
+                                    <span class="text-xs text-gray-400 z-10">Booked for maintenance</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Time Slots Section -->
+                        <div class="flex flex-col gap-4 reveal" style="transition-delay: 0.2s">
+                            <h3 class="text-[#111813] dark:text-white text-2xl font-bold leading-tight">Available Slots
+                            </h3>
+                            <!-- Morning -->
+                            <div>
+                                <h4 class="text-sm font-semibold text-[#61896f] mb-3 uppercase tracking-wider">Morning
+                                </h4>
+                                <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
+                                    <!-- Slot Item -->
+                                    <div class="contents">
+                                        <input class="time-slot sr-only" id="t0900" name="time_slot" type="radio" />
+                                        <label
+                                            class="cursor-pointer border border-[#e0e6e3] bg-white rounded-lg py-3 flex flex-col items-center justify-center hover:border-primary transition-colors"
+                                            for="t0900">
+                                            <span class="text-sm font-medium">09:00</span>
+                                            <span class="text-[10px] text-[#61896f]">AM</span>
+                                        </label>
+                                    </div>
+                                    <div class="contents">
+                                        <input class="time-slot sr-only" id="t1000" name="time_slot" type="radio" />
+                                        <label
+                                            class="cursor-pointer border border-[#e0e6e3] bg-white rounded-lg py-3 flex flex-col items-center justify-center hover:border-primary transition-colors"
+                                            for="t1000">
+                                            <span class="text-sm font-medium">10:00</span>
+                                            <span class="text-[10px] text-[#61896f]">AM</span>
+                                        </label>
+                                    </div>
+                                    <!-- Disabled Slot -->
+                                    <div
+                                        class="border border-transparent bg-gray-100 rounded-lg py-3 flex flex-col items-center justify-center opacity-50 cursor-not-allowed">
+                                        <span class="text-sm font-medium text-gray-400 line-through">11:00</span>
+                                        <span class="text-[10px] text-gray-400">Booked</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Afternoon -->
+                            <div class="mt-2">
+                                <h4 class="text-sm font-semibold text-[#61896f] mb-3 uppercase tracking-wider">Afternoon
+                                </h4>
+                                <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
+                                    <div class="contents">
+                                        <input class="time-slot sr-only" id="t1300" name="time_slot" type="radio" />
+                                        <label
+                                            class="cursor-pointer border border-[#e0e6e3] bg-white rounded-lg py-3 flex flex-col items-center justify-center hover:border-primary transition-colors"
+                                            for="t1300">
+                                            <span class="text-sm font-medium">01:00</span>
+                                            <span class="text-[10px] text-[#61896f]">PM</span>
+                                        </label>
+                                    </div>
+                                    <div class="contents">
+                                        <input class="time-slot sr-only" id="t1400" name="time_slot" type="radio" />
+                                        <label
+                                            class="cursor-pointer border border-[#e0e6e3] bg-white rounded-lg py-3 flex flex-col items-center justify-center hover:border-primary transition-colors"
+                                            for="t1400">
+                                            <span class="text-sm font-medium">02:00</span>
+                                            <span class="text-[10px] text-[#61896f]">PM</span>
+                                        </label>
+                                    </div>
+                                    <div class="contents">
+                                        <input class="time-slot sr-only" id="t1500" name="time_slot" type="radio" />
+                                        <label
+                                            class="cursor-pointer border border-[#e0e6e3] bg-white rounded-lg py-3 flex flex-col items-center justify-center hover:border-primary transition-colors"
+                                            for="t1500">
+                                            <span class="text-sm font-medium">03:00</span>
+                                            <span class="text-[10px] text-[#61896f]">PM</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Evening -->
+                            <div class="mt-2">
+                                <h4 class="text-sm font-semibold text-[#61896f] mb-3 uppercase tracking-wider">Evening
+                                </h4>
+                                <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
+                                    <div class="contents">
+                                        <input checked="" class="time-slot sr-only" id="t1800" name="time_slot"
+                                            type="radio" />
+                                        <label
+                                            class="cursor-pointer border border-[#e0e6e3] bg-white rounded-lg py-3 flex flex-col items-center justify-center hover:border-primary transition-colors"
+                                            for="t1800">
+                                            <span class="text-sm font-medium">06:00</span>
+                                            <span class="text-[10px] text-[#61896f]">PM</span>
+                                        </label>
+                                    </div>
+                                    <div class="contents">
+                                        <input class="time-slot sr-only" id="t1900" name="time_slot" type="radio" />
+                                        <label
+                                            class="cursor-pointer border border-[#e0e6e3] bg-white rounded-lg py-3 flex flex-col items-center justify-center hover:border-primary transition-colors"
+                                            for="t1900">
+                                            <span class="text-sm font-medium">07:00</span>
+                                            <span class="text-[10px] text-[#61896f]">PM</span>
+                                        </label>
+                                    </div>
+                                    <!-- Disabled Slot -->
+                                    <div
+                                        class="border border-transparent bg-gray-100 rounded-lg py-3 flex flex-col items-center justify-center opacity-50 cursor-not-allowed">
+                                        <span class="text-sm font-medium text-gray-400 line-through">08:00</span>
+                                        <span class="text-[10px] text-gray-400">Booked</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Selected Court Details (Card) -->
+                        <div class="mt-4">
+                            <h3 class="text-[#111813] text-xl font-bold mb-4">Court Details</h3>
+                            <div
+                                class="flex flex-col md:flex-row items-stretch justify-between gap-4 rounded-2xl bg-white p-4 shadow-sm border border-[#f0f4f2]">
+                                <div class="flex flex-[2_2_0px] flex-col gap-4 justify-between">
+                                    <div class="flex flex-col gap-2">
+                                        <div class="flex items-center gap-2">
+                                            <span id="court-type-badge"
+                                                class="bg-primary/20 text-green-800 text-xs font-bold px-2 py-1 rounded">PRO</span>
+                                            <p id="selected-court-title"
+                                                class="text-[#111813] text-lg font-bold leading-tight dark:text-white">
+                                                Court A - Pro
+                                                Arena</p>
+                                        </div>
+                                        <p id="selected-court-desc"
+                                            class="text-[#61896f] text-sm font-normal leading-normal">
+                                            Premium wooden flooring designed for international standards. Includes air
+                                            conditioning, towel service, and gallery seating for 50 spectators.
+                                        </p>
+                                        <div class="flex gap-4 mt-2">
+                                            <div class="flex items-center gap-1 text-xs text-[#61896f]">
+                                                <span class="material-symbols-outlined text-base">ac_unit</span> AC
+                                            </div>
+                                            <div class="flex items-center gap-1 text-xs text-[#61896f]">
+                                                <span class="material-symbols-outlined text-base">wifi</span> Free WiFi
+                                            </div>
+                                            <div class="flex items-center gap-1 text-xs text-[#61896f]">
+                                                <span class="material-symbols-outlined text-base">shower</span> Showers
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button
+                                        class="flex w-fit cursor-pointer items-center justify-center rounded-lg h-8 px-4 bg-[#f0f4f2] hover:bg-gray-200 text-[#111813] gap-2 text-sm font-medium leading-normal transition-colors">
+                                        <span class="material-symbols-outlined text-[18px]">info</span>
+                                        <span class="truncate">Full Specs</span>
+                                    </button>
+                                </div>
+                                <div id="selected-court-image"
+                                    class="w-full md:w-1/3 bg-center bg-no-repeat bg-cover rounded-xl min-h-[160px]"
+                                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCWvqHjuh2LM8L1YVFfBiUbtq21vDTye8N-XWehf838bEbGUzI0Pk-5HIVFZqq3V_qAyj12kUux4qVuwPoNmH9l_6FEdtchvY_vTsaUF-_7lOlJglEKbGx59iAVY2R5rE6p-V6zn8Qsma6XaXgixC3Szx1t1Mdbvbj1KOpUslJ_nnriKtGjVPSFDv6Q-rtdOgeWH0nb36V2BDkcinenBNhmuu6ke8_1l0Fbz8aDKv9jFq1ivVaAvUI_mobdm4dz8x5Z595NepdlD9hf");'>
+                                    <div
+                                        class="w-full h-full bg-black/10 rounded-xl hover:bg-transparent transition-colors">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Right Column: Booking Summary (4 cols) - Sticky -->
+                    <div class="lg:col-span-4 relative">
+                        <div class="sticky top-24 flex flex-col gap-4">
+                            <!-- Summary Card -->
+                            <div class="reveal glass-card rounded-[2rem] p-6 shadow-[0_4px_20px_rgba(0,0,0,0.08)] border border-[#f0f4f2] dark:border-white/10 flex flex-col gap-6"
+                                style="transition-delay: 0.3s">
+                                <div class="border-b border-dashed border-gray-200 dark:border-white/20 pb-4">
+                                    <h3 class="text-[#111813] dark:text-white text-xl font-bold mb-1">Booking Summary
+                                    </h3>
+                                    <p class="text-sm text-[#61896f]">Complete your reservation</p>
+                                </div>
+                                <div class="flex flex-col gap-4">
+                                    <!-- Selected Items -->
+                                    <div class="flex justify-between items-center">
+                                        <div class="flex items-center gap-3">
+                                            <div class="bg-gray-100 p-2 rounded-lg">
+                                                <span
+                                                    class="material-symbols-outlined text-[#61896f]">calendar_today</span>
+                                            </div>
+                                            <div class="flex flex-col">
+                                                <span class="text-xs text-[#61896f] uppercase">Date</span>
+                                                <span id="summary-date"
+                                                    class="text-sm font-semibold text-[#111813]">Today</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <div class="flex items-center gap-3">
+                                            <div class="bg-gray-100 p-2 rounded-lg">
+                                                <span class="material-symbols-outlined text-[#61896f]">schedule</span>
+                                            </div>
+                                            <div class="flex flex-col">
+                                                <span class="text-xs text-[#61896f] uppercase">Time</span>
+                                                <span id="summary-time"
+                                                    class="text-sm font-semibold text-[#111813]">Please select a
+                                                    slot</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <div class="flex items-center gap-3">
+                                            <div class="bg-gray-100 p-2 rounded-lg">
+                                                <span
+                                                    class="material-symbols-outlined text-[#61896f]">location_on</span>
+                                            </div>
+                                            <div class="flex flex-col">
+                                                <span class="text-xs text-[#61896f] uppercase">Court</span>
+                                                <span id="summary-court"
+                                                    class="text-sm font-semibold text-[#111813]">Court A (Pro)</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Add-ons Toggle -->
+                                <div
+                                    class="bg-[#f6f8f6] dark:bg-white/5 rounded-xl p-4 flex flex-col gap-3 transition-colors">
+                                    <p class="text-xs font-bold text-[#61896f] uppercase tracking-wide">Quick Add-ons
+                                    </p>
+                                    <label class="flex items-center justify-between cursor-pointer group">
+                                        <div class="flex items-center gap-2">
+                                            <input id="addon-racket"
+                                                class="addon-checkbox w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary"
+                                                type="checkbox" />
+                                            <span
+                                                class="text-sm font-medium group-hover:text-primary transition-colors dark:text-gray-300">Rent
+                                                Pro Racket</span>
+                                        </div>
+                                        <span class="text-sm font-bold dark:text-white">+₹250</span>
+                                    </label>
+                                    <label class="flex items-center justify-between cursor-pointer group">
+                                        <div class="flex items-center gap-2">
+                                            <input id="addon-shuttles"
+                                                class="addon-checkbox w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary"
+                                                type="checkbox" />
+                                            <span
+                                                class="text-sm font-medium group-hover:text-primary transition-colors dark:text-gray-300">Tube
+                                                of Shuttles</span>
+                                        </div>
+                                        <span class="text-sm font-bold dark:text-white">+₹1500</span>
+                                    </label>
+                                </div>
+                                <!-- Totals -->
+                                <div
+                                    class="border-t border-gray-100 dark:border-white/10 pt-4 flex flex-col gap-2 transition-colors">
+                                    <div class="flex justify-between text-sm text-[#61896f]">
+                                        <span>Subtotal</span>
+                                        <span id="subtotal">₹1200.00</span>
+                                    </div>
+                                    <div class="flex justify-between text-sm text-[#61896f]">
+                                        <span>Service Fee</span>
+                                        <span id="service-fee">₹50.00</span>
+                                    </div>
+                                    <div
+                                        class="flex justify-between text-xl font-black text-[#111813] dark:text-white mt-2">
+                                        <span>Total</span>
+                                        <span id="total">₹1250.00</span>
+                                    </div>
+                                </div>
+                                <!-- CTA -->
+                                <button
+                                    class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-6 bg-primary text-[#111813] text-base font-bold leading-normal tracking-[0.015em] hover:brightness-105 transition-all shadow-[0_4px_0_0_#1ea84b] active:shadow-none active:translate-y-[4px] active:mt-[4px] mb-[4px]">
+                                    <span class="truncate">Confirm Booking</span>
+                                    <span class="material-symbols-outlined ml-2 text-lg">arrow_forward</span>
+                                </button>
+                            </div>
+                            <!-- Support / Trust -->
+                            <div class="flex items-center justify-center gap-2 text-xs text-gray-400">
+                                <span class="material-symbols-outlined text-sm">lock</span>
+                                <span>Secure payment powered by Stripe</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 dark:bg-background-dark dark:border-white/10 pt-16 pb-8">
+        <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
+                <div class="col-span-2 lg:col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="text-primary bg-secondary/5 p-1.5 rounded-lg dark:bg-white/10">
+                            <span class="material-symbols-outlined text-2xl">sports_tennis</span>
+                        </div>
+                        <h2 class="text-lg font-bold text-secondary dark:text-white">Badminton<span
+                                class="text-primary">3D</span></h2>
+                    </div>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed max-w-xs mb-6">
+                        The world's first immersive 3D badminton platform. Book courts, buy gear, and experience
+                        the
+                        game in vibrant color.
+                    </p>
+                    <div class="flex gap-4">
+                        <a class="text-gray-400 hover:text-primary transition-colors" href="#">
+                            <span class="sr-only">Facebook</span>
+                            <svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewbox="0 0 24 24">
+                                <path clip-rule="evenodd"
+                                    d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"
+                                    fill-rule="evenodd"></path>
+                            </svg>
+                        </a>
+                        <a class="text-gray-400 hover:text-primary transition-colors" href="#">
+                            <span class="sr-only">Twitter</span>
+                            <svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewbox="0 0 24 24">
+                                <path
+                                    d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84">
+                                </path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-secondary dark:text-white uppercase tracking-wider mb-4">
+                        Services</h3>
+                    <ul class="space-y-3">
+                        <li><a class="text-gray-500 hover:text-primary transition-colors text-sm dark:text-gray-400"
+                                href="court.html">Court Rental</a></li>
+                        <li><a class="text-gray-500 hover:text-primary transition-colors text-sm dark:text-gray-400"
+                                href="shop.html">Equipment Shop</a></li>
+                        <li><a class="text-gray-500 hover:text-primary transition-colors text-sm dark:text-gray-400"
+                                href="about.html">Coaching</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-secondary dark:text-white uppercase tracking-wider mb-4">
+                        Resources</h3>
+                    <ul class="space-y-3">
+                        <li><a class="text-gray-500 hover:text-primary transition-colors text-sm dark:text-gray-400"
+                                href="about.html">About Us</a></li>
+                        <li><a class="text-gray-500 hover:text-primary transition-colors text-sm dark:text-gray-400"
+                                href="about.html">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div
+                class="border-t border-gray-100 dark:border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm text-gray-400 text-center md:text-left">
+                    © 2024 Badminton3D. All rights reserved.
+                </p>
+                <div class="flex gap-6">
+                    <a class="text-sm text-gray-400 hover:text-primary" href="#">Privacy</a>
+                    <a class="text-sm text-gray-400 hover:text-primary" href="#">Terms</a>
+                    <a class="text-sm text-gray-400 hover:text-primary" href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Court Data
+        const courts = {
+            court_a: {
+                title: "Court A - Pro Arena",
+                type: "PRO",
+                price: 1200,
+                desc: "Premium wooden flooring designed for international standards. Includes air conditioning, towel service, and gallery seating for 50 spectators.",
+                image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCWvqHjuh2LM8L1YVFfBiUbtq21vDTye8N-XWehf838bEbGUzI0Pk-5HIVFZqq3V_qAyj12kUux4qVuwPoNmH9l_6FEdtchvY_vTsaUF-_7lOlJglEKbGx59iAVY2R5rE6p-V6zn8Qsma6XaXgixC3Szx1t1Mdbvbj1KOpUslJ_nnriKtGjVPSFDv6Q-rtdOgeWH0nb36V2BDkcinenBNhmuu6ke8_1l0Fbz8aDKv9jFq1ivVaAvUI_mobdm4dz8x5Z595NepdlD9hf"
+            },
+            court_b: {
+                title: "Court B - Standard",
+                type: "STANDARD",
+                price: 800,
+                desc: "High-quality synthetic mat surface. Excellent grip and cushioning. Best for club matches and practice sessions.",
+                image: "https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&q=80&w=800"
+            },
+            court_c: {
+                title: "Court C - Standard",
+                type: "STANDARD",
+                price: 800,
+                desc: "Identical to Court B. Professional lighting and standard court dimensions. Perfect for doubles or singles play.",
+                image: "https://images.unsplash.com/photo-1521537634581-0dced2fee2ef?auto=format&fit=crop&q=80&w=800"
+            }
+        };
+
+        // State
+        let selectedCourtId = 'court_a';
+        let selectedSlot = null;
+        let addons = { racket: false, shuttles: false };
+
+        // DOM Elements
+        const dateInput = document.getElementById('booking-date');
+        const displayDate = document.getElementById('display-date');
+        const summaryDate = document.getElementById('summary-date');
+        const summaryTime = document.getElementById('summary-time');
+        const summaryCourt = document.getElementById('summary-court');
+        const subtotalEl = document.getElementById('subtotal');
+        const totalEl = document.getElementById('total');
+
+        const courtTitle = document.getElementById('selected-court-title');
+        const courtDesc = document.getElementById('selected-court-desc');
+        const courtBadge = document.getElementById('court-type-badge');
+        const courtImage = document.getElementById('selected-court-image');
+
+        // Functions
+        function updateSummary() {
+            const court = courts[selectedCourtId];
+            summaryCourt.textContent = court.title;
+
+            let subtotal = court.price;
+            if (addons.racket) subtotal += 250;
+            if (addons.shuttles) subtotal += 1500;
+
+            subtotalEl.textContent = `₹${subtotal.toFixed(2)}`;
+            totalEl.textContent = `₹${(subtotal + 50.00).toFixed(2)}`;
+
+            if (selectedSlot) {
+                const timeText = selectedSlot.nextElementSibling.querySelector('span:first-child').textContent;
+                const ampm = selectedSlot.nextElementSibling.querySelector('span:last-child').textContent;
+                // Calculate end time (simple increment for demo)
+                let hours = parseInt(timeText.split(':')[0]);
+                let endHours = hours + 1;
+                if (endHours > 12) endHours = 1;
+                const endText = `${endHours.toString().padStart(2, '0')}:00`;
+                summaryTime.textContent = `${timeText} ${ampm} - ${endText} ${ampm}`;
+            } else {
+                summaryTime.textContent = "Please select a slot";
+            }
+        }
+
+        function updateCourtDisplay(courtId) {
+            const court = courts[courtId];
+            courtTitle.textContent = court.title;
+            courtDesc.textContent = court.desc;
+            courtBadge.textContent = court.type;
+            courtImage.style.backgroundImage = `url("${court.image}")`;
+
+            // Highlight selected court card
+            document.querySelectorAll('.court-radio').forEach(radio => {
+                const card = radio.nextElementSibling;
+                if (radio.value === courtId) {
+                    card.classList.add('border-primary', 'bg-primary/5');
+                } else {
+                    card.classList.remove('border-primary', 'bg-primary/5');
+                }
+            });
+        }
+
+        // Event Listeners
+        dateInput.addEventListener('change', (e) => {
+            const date = new Date(e.target.value);
+            const formatted = date.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' });
+            displayDate.textContent = formatted;
+            summaryDate.textContent = formatted;
+        });
+
+        document.querySelectorAll('.court-radio').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                selectedCourtId = e.target.value;
+                updateCourtDisplay(selectedCourtId);
+                updateSummary();
+            });
+        });
+
+        document.querySelectorAll('.time-slot').forEach(slot => {
+            slot.addEventListener('change', (e) => {
+                selectedSlot = e.target;
+                updateSummary();
+            });
+        });
+
+        document.querySelectorAll('.addon-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', (e) => {
+                const id = e.target.id;
+                if (id === 'addon-racket') addons.racket = e.target.checked;
+                if (id === 'addon-shuttles') addons.shuttles = e.target.checked;
+                updateSummary();
+            });
+        });
+
+        // Initialize display for default selection
+        updateCourtDisplay('court_a');
+
+        // Animation logic
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Scroll Progress
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolledWidth = (winScroll / height) * 100;
+            const progress = document.getElementById("scroll-progress");
+            if (progress) progress.style.width = scrolledWidth + "%";
+        });
+
+        // 3D Tilt Effect for Court Cards
+        const courtCards = document.querySelectorAll('.group.relative.rounded-2xl.border');
+        courtCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
+            });
+        });
+
+        // Magnet Buttons
+        const magnetBtns = document.querySelectorAll('button:not(.time-slot), a.h-10');
+        magnetBtns.forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = `translate(0px, 0px)`;
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Badminton 3D World - Accessories Shop</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&amp;family=Noto+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2bee6c",
+                        "secondary": "#111813",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                        "text-dark": "#111813",
+                        "text-light": "#f0f4f2",
+                        "secondary-green": "#61896f",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Modern Design System Tokens */
+        :root {
+            --primary-glow: rgba(43, 238, 108, 0.4);
+            --transition-smooth: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        /* Custom shadows for 3D feel */
+        .card-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: var(--transition-smooth);
+        }
+
+        .card-shadow:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 30px -5px rgba(0, 0, 0, 0.15), 0 15px 15px -5px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Parallax & Reveal Effects */
+        .parallax-bg {
+            will-change: transform;
+            transition: transform 0.1s linear;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition-smooth);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Text Effects */
+        .text-gradient {
+            background: linear-gradient(135deg, #fff 30%, #2bee6c 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .char-reveal {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: bottom;
+        }
+
+        .char-reveal span {
+            display: inline-block;
+            transform: translateY(100%);
+            animation: charSlideUp 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+
+        @keyframes charSlideUp {
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        /* Glassmorphism Sidebar */
+        .glass-side {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Float Animation */
+        .float-anim {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        /* Glow effects */
+        .glow-hover:hover {
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(43, 238, 108, 0.3);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2bee6c;
+        }
+
+        /* Scroll Progress */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(to right, #2bee6c, #3b82f6);
+            z-index: 100;
+            transition: width 0.1s ease-out;
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        /* FAB Cart */
+        .fab-cart {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #2bee6c;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #111813;
+            box-shadow: 0 10px 20px rgba(43, 238, 108, 0.4);
+            z-index: 50;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .fab-cart:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        /* Skeleton Loader */
+        .skeleton {
+            background: linear-gradient(90deg, transparent 0%, rgba(43, 238, 108, 0.05) 50%, transparent 100%);
+            background-size: 200% 100%;
+            animation: skeleton-shift 1.5s infinite;
+        }
+
+        @keyframes skeleton-shift {
+            0% {
+                background-position: 200% 0;
+            }
+
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        /* 3D Tilt */
+        .tilt-card {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            transition: transform 0.1s ease-out !important;
+        }
+
+        /* Magnet Button */
+        .magnet-btn {
+            transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+    </style>
+
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-text-dark dark:text-text-light antialiased">
+    <!-- Top Navigation -->
+    <header
+        class="sticky top-0 z-50 w-full backdrop-blur-md bg-white/80 border-b border-gray-200 dark:border-gray-800 dark:bg-background-dark/80">
+        <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2 group">
+                    <div
+                        class="text-primary bg-secondary/5 p-1.5 rounded-lg dark:bg-white/10 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-3xl">sports_tennis</span>
+                    </div>
+                    <h2 class="text-xl font-bold tracking-tight text-secondary dark:text-white">Badminton<span
+                            class="text-primary">3D</span></h2>
+                </a>
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex gap-8 items-center">
+                    <a class="reveal text-sm font-medium text-gray-700 hover:text-primary transition-colors dark:text-gray-300"
+                        style="transition-delay: 0.1s" href="index.html">Home</a>
+                    <a class="reveal text-sm font-medium text-gray-700 hover:text-primary transition-colors dark:text-gray-300"
+                        style="transition-delay: 0.2s" href="court.html">Courts</a>
+                    <a class="reveal text-sm font-bold text-primary transition-colors" style="transition-delay: 0.3s"
+                        href="shop.html">Shop</a>
+                    <a class="reveal text-sm font-medium text-gray-700 hover:text-primary transition-colors dark:text-gray-300"
+                        style="transition-delay: 0.4s" href="about.html">About</a>
+                </nav>
+                <!-- Buttons -->
+                <div class="flex items-center gap-3">
+                    <button
+                        class="hidden sm:flex items-center justify-center h-10 px-5 text-sm font-bold bg-gray-100 hover:bg-gray-200 text-secondary rounded-lg transition-colors dark:bg-white/10 dark:text-white dark:hover:bg-white/20">
+                        Log In
+                    </button>
+                    <a href="court.html"
+                        class="flex items-center justify-center h-10 px-5 text-sm font-bold bg-primary hover:bg-primary/90 text-secondary rounded-lg shadow-lg shadow-primary/30 transition-all hover:scale-105">
+                        Book Court
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Main Content Layout -->
+    <div class="layout-container flex flex-col min-h-screen">
+        <!-- Hero Section -->
+        <div class="w-full px-4 md:px-10 pt-6 pb-2" id="hero-parallax-container">
+            <div
+                class="w-full rounded-3xl overflow-hidden relative min-h-[400px] md:min-h-[500px] flex items-center bg-[#111813]">
+                <!-- Parallax Background Layer -->
+                <div id="hero-bg" class="absolute inset-0 parallax-bg"
+                    style='background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCN6mWbBqcGWOGjNV8_cvWRlvgGnMU78wTtHoU5aUlyGYGlurMkWwAn897jKjddNClspYD3PRiTo8Xo2E15UlP7qCyYwTqaknSdY7HW-oH06GMTwUDkHkoM8y1gi1BfEVyirL63tzri8sa_GsOTsoKNbD0a0JEzdK8z8HeYphxVhYQq2xNxOA5RWxDuXEBAKxgLIa3zB1yg9mh9IC437dBfpz8R6SyaD1TotffcXvrUC5_v7DnqQrVSzX9W1kWYkKnMtqRSr_I5YXqO"); background-size: cover; background-position: center; transform: scale(1.1);'>
+                </div>
+
+                <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/40 to-transparent"></div>
+
+                <div class="relative z-10 px-8 md:px-16 max-w-3xl flex flex-col gap-5">
+                    <span
+                        class="reveal inline-block px-4 py-1.5 rounded-full bg-primary/20 text-primary text-xs font-bold uppercase tracking-widest w-fit border border-primary/30"
+                        style="transition-delay: 0.1s">PRO COLLECTION 2024</span>
+
+                    <h1 class="text-white text-5xl md:text-8xl font-black leading-[0.9] tracking-tighter reveal"
+                        style="transition-delay: 0.3s">
+                        SMASH YOUR<br /><span class="text-primary text-gradient">LIMITS.</span>
+                    </h1>
+
+                    <p class="text-gray-400 text-lg md:text-xl font-medium max-w-lg mt-2 reveal"
+                        style="transition-delay: 0.5s">
+                        Engineered for elite performance. Experience the fusion of speed, power, and precision.
+                    </p>
+
+                    <div class="mt-4 flex gap-4 reveal" style="transition-delay: 0.7s">
+                        <button id="shop-now-btn"
+                            class="h-14 px-10 rounded-2xl bg-primary text-secondary font-black text-lg hover:bg-[#25d660] transition-all active:scale-95 shadow-[0_0_30px_rgba(43,238,108,0.4)] hover:shadow-[0_0_50px_rgba(43,238,108,0.6)] glow-hover">
+                            BUY NOW
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Floating Shuttlecock -->
+                <div class="absolute right-32 bottom-20 hidden md:block float-anim reveal"
+                    style="transition-delay: 0.9s">
+                    <div class="relative">
+                        <span
+                            class="material-symbols-outlined text-[120px] text-primary/20 absolute -inset-4 blur-2xl">sports_tennis</span>
+                        <span
+                            class="material-symbols-outlined text-[120px] text-primary opacity-80 rotate-45">sports_tennis</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="flex flex-col lg:flex-row px-4 md:px-10 py-8 gap-8 max-w-[1440px] mx-auto w-full">
+            <!-- Sidebar Filters -->
+            <aside id="filter-sidebar"
+                class="w-full lg:w-64 flex-shrink-0 space-y-8 hidden lg:block bg-background-light dark:bg-background-dark lg:bg-transparent p-6 lg:p-0 fixed lg:relative inset-0 z-[60] lg:z-0 overflow-y-auto lg:overflow-visible transition-transform duration-300 -translate-x-full lg:translate-x-0">
+                <div class="flex lg:hidden justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold">Filters</h3>
+                    <button id="close-filters" class="p-2"><span class="material-symbols-outlined">close</span></button>
+                </div>
+                <!-- Breadcrumbs (Mobile version can be simplified) -->
+                <div class="flex flex-wrap gap-2 items-center text-sm mb-6">
+                    <a class="text-secondary-green hover:text-primary transition-colors" href="index.html">Home</a>
+                    <span class="text-secondary-green">/</span>
+                    <span class="text-text-dark dark:text-white font-medium">Shop</span>
+                </div>
+                <!-- Categories -->
+                <div class="space-y-4 reveal" style="transition-delay: 0.1s">
+                    <h3 class="text-text-dark dark:text-white font-bold text-lg mb-2">Categories</h3>
+                    <ul class="space-y-2" id="category-filters">
+                        <li>
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input checked="" id="cat-all" value="all"
+                                    class="form-checkbox rounded text-primary border-gray-300 focus:ring-primary h-5 w-5 bg-transparent category-filter"
+                                    type="checkbox" />
+                                <span
+                                    class="text-text-dark dark:text-gray-300 group-hover:text-primary transition-colors">All
+                                    Accessories</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input value="Rackets"
+                                    class="form-checkbox rounded text-primary border-gray-300 focus:ring-primary h-5 w-5 bg-transparent category-filter"
+                                    type="checkbox" />
+                                <span
+                                    class="text-text-dark dark:text-gray-300 group-hover:text-primary transition-colors">Rackets</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input value="Shuttles"
+                                    class="form-checkbox rounded text-primary border-gray-300 focus:ring-primary h-5 w-5 bg-transparent category-filter"
+                                    type="checkbox" />
+                                <span
+                                    class="text-text-dark dark:text-gray-300 group-hover:text-primary transition-colors">Shuttles</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input value="Shoes"
+                                    class="form-checkbox rounded text-primary border-gray-300 focus:ring-primary h-5 w-5 bg-transparent category-filter"
+                                    type="checkbox" />
+                                <span
+                                    class="text-text-dark dark:text-gray-300 group-hover:text-primary transition-colors">Shoes</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input value="Apparel"
+                                    class="form-checkbox rounded text-primary border-gray-300 focus:ring-primary h-5 w-5 bg-transparent category-filter"
+                                    type="checkbox" />
+                                <span
+                                    class="text-text-dark dark:text-gray-300 group-hover:text-primary transition-colors">Apparel</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input value="Bags"
+                                    class="form-checkbox rounded text-primary border-gray-300 focus:ring-primary h-5 w-5 bg-transparent category-filter"
+                                    type="checkbox" />
+                                <span
+                                    class="text-text-dark dark:text-gray-300 group-hover:text-primary transition-colors">Bags</span>
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Price Range -->
+                <div class="space-y-4 pt-4 border-t border-gray-200 dark:border-gray-800 reveal"
+                    style="transition-delay: 0.2s">
+                    <h3 class="text-text-dark dark:text-white font-bold text-lg">Price Range</h3>
+                    <div class="flex items-center gap-4">
+                        <input id="price-min"
+                            class="w-full rounded-lg border-gray-300 dark:border-gray-700 bg-white dark:bg-[#2a4032] text-sm py-2 px-3"
+                            placeholder="Min" type="number" />
+                        <span class="text-gray-400">-</span>
+                        <input id="price-max"
+                            class="w-full rounded-lg border-gray-300 dark:border-gray-700 bg-white dark:bg-[#2a4032] text-sm py-2 px-3"
+                            placeholder="Max" type="number" />
+                    </div>
+                </div>
+                <!-- Brands -->
+                <div class="space-y-4 pt-4 border-t border-gray-200 dark:border-gray-800 reveal"
+                    style="transition-delay: 0.3s">
+                    <h3 class="text-text-dark dark:text-white font-bold text-lg">Brands</h3>
+                    <ul class="space-y-2" id="brand-filters">
+                        <li>
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input value="Yonex"
+                                    class="form-checkbox rounded text-primary border-gray-300 focus:ring-primary h-5 w-5 bg-transparent brand-filter"
+                                    type="checkbox" />
+                                <span
+                                    class="text-text-dark dark:text-gray-300 group-hover:text-primary transition-colors">Yonex</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input value="Li-Ning"
+                                    class="form-checkbox rounded text-primary border-gray-300 focus:ring-primary h-5 w-5 bg-transparent brand-filter"
+                                    type="checkbox" />
+                                <span
+                                    class="text-text-dark dark:text-gray-300 group-hover:text-primary transition-colors">Li-Ning</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input value="Victor"
+                                    class="form-checkbox rounded text-primary border-gray-300 focus:ring-primary h-5 w-5 bg-transparent brand-filter"
+                                    type="checkbox" />
+                                <span
+                                    class="text-text-dark dark:text-gray-300 group-hover:text-primary transition-colors">Victor</span>
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+            <!-- Main Product Area -->
+            <main class="flex-1 flex flex-col">
+                <!-- Headline & Controls -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 reveal">
+                    <div>
+                        <h2 class="text-text-dark dark:text-white text-3xl font-bold">Find Your Gear</h2>
+                        <p id="result-count" class="text-secondary-green dark:text-gray-400 text-sm mt-1">Showing 0
+                            results</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <button id="mobile-filter-btn"
+                            class="lg:hidden flex items-center justify-center h-10 px-4 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-[#2a4032] text-text-dark dark:text-white text-sm font-medium glow-hover">
+                            <span class="material-symbols-outlined mr-2 text-[20px]">filter_list</span>
+                            Filter
+                        </button>
+                        <div class="relative min-w-[200px]">
+                            <input id="search-input" type="text" placeholder="Search gear..."
+                                class="w-full bg-white dark:bg-[#2a4032] border border-gray-200 dark:border-gray-700 text-text-dark dark:text-white py-2.5 px-4 rounded-xl text-sm focus:outline-none focus:ring-1 focus:ring-primary transition-all">
+                        </div>
+                        <div class="relative min-w-[160px]">
+                            <select id="sort-select"
+                                class="w-full appearance-none bg-white dark:bg-[#2a4032] border border-gray-200 dark:border-gray-700 text-text-dark dark:text-white py-2.5 px-4 pr-8 rounded-xl text-sm focus:outline-none focus:ring-1 focus:ring-primary transition-all">
+                                <option value="popularity">Popularity</option>
+                                <option value="low-high">Price: Low to High</option>
+                                <option value="high-low">Price: High to Low</option>
+                                <option value="newest">Newest Arrivals</option>
+                            </select>
+                            <div
+                                class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-text-dark dark:text-white">
+                                <span class="material-symbols-outlined text-[20px]">expand_more</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Active Filters Tags -->
+                <div id="active-filters-container" class="flex flex-wrap gap-2 mb-8 items-center">
+                    <!-- Dynamic tabs will go here -->
+                </div>
+                <!-- Product Grid -->
+                <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6">
+                </div>
+                <!-- Pagination (Placeholder for dynamic) -->
+                <div id="pagination-container" class="flex justify-center mt-12 mb-8 items-center gap-2">
+                </div>
+            </main>
+        </div>
+        <!-- Footer -->
+        <footer class="bg-white border-t border-gray-200 dark:bg-background-dark dark:border-white/10 pt-16 pb-8">
+            <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
+                    <div class="col-span-2 lg:col-span-2 reveal" style="transition-delay: 0.1s">
+                        <div class="flex items-center gap-2 mb-4">
+                            <div class="text-primary bg-secondary/5 p-1.5 rounded-lg dark:bg-white/10">
+                                <span class="material-symbols-outlined text-2xl">sports_tennis</span>
+                            </div>
+                            <h2 class="text-lg font-bold text-secondary dark:text-white">Badminton<span
+                                    class="text-primary">3D</span></h2>
+                        </div>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed max-w-xs mb-6">
+                            The world's first immersive 3D badminton platform. Book courts, buy gear, and experience the
+                            game in vibrant color.
+                        </p>
+                        <div class="flex gap-4">
+                            <a class="text-gray-400 hover:text-primary transition-all hover:scale-110" href="#">
+                                <span class="sr-only">Facebook</span>
+                                <svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewbox="0 0 24 24">
+                                    <path clip-rule="evenodd"
+                                        d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"
+                                        fill-rule="evenodd"></path>
+                                </svg>
+                            </a>
+                            <a class="text-gray-400 hover:text-primary transition-all hover:scale-110" href="#">
+                                <span class="sr-only">Twitter</span>
+                                <svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewbox="0 0 24 24">
+                                    <path
+                                        d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.095 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84">
+                                    </path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="reveal" style="transition-delay: 0.2s">
+                        <h3 class="text-sm font-bold text-secondary dark:text-white uppercase tracking-wider mb-4">
+                            Services</h3>
+                        <ul class="space-y-3">
+                            <li><a class="text-gray-500 hover:text-primary transition-colors text-sm dark:text-gray-400"
+                                    href="court.html">Court Rental</a></li>
+                            <li><a class="text-gray-500 hover:text-primary transition-colors text-sm dark:text-gray-400"
+                                    href="shop.html">Equipment Shop</a></li>
+                            <li><a class="text-gray-500 hover:text-primary transition-colors text-sm dark:text-gray-400"
+                                    href="about.html">Coaching</a></li>
+                        </ul>
+                    </div>
+                    <div class="reveal" style="transition-delay: 0.3s">
+                        <h3 class="text-sm font-bold text-secondary dark:text-white uppercase tracking-wider mb-4">
+                            Resources</h3>
+                        <ul class="space-y-3">
+                            <li><a class="text-gray-500 hover:text-primary transition-colors text-sm dark:text-gray-400"
+                                    href="about.html">About Us</a></li>
+                            <li><a class="text-gray-500 hover:text-primary transition-colors text-sm dark:text-gray-400"
+                                    href="about.html">Contact Us</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div
+                    class="border-t border-gray-100 dark:border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                    <p class="text-sm text-gray-400 text-center md:text-left">
+                        © 2024 Badminton3D. All rights reserved.
+                    </p>
+                    <div class="flex gap-6">
+                        <a class="text-sm text-gray-400 hover:text-primary" href="#">Privacy</a>
+                        <a class="text-sm text-gray-400 hover:text-primary" href="#">Terms</a>
+                        <a class="text-sm text-gray-400 hover:text-primary" href="#">Cookies</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script>
+        const products = [
+            { id: 1, name: 'Voltric Z-Force II', category: 'Rackets', price: 15499, rating: 4, reviews: 42, tags: ['BEST SELLER'], brand: 'Yonex', image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC8piBI5qsKb9cBP_PAJOpdFpk40SqOGbk8kQqKRIEnVxNwXSLOrjCE2oTU---5ECp3SWH_QkRkoQpRBa1F62qKZACjk7n_CHnyC0ijGc57Je2UrNLO8eIMsIIYFIdXCiESzo9N6B56Wd5PZT1e1yZoHLj_PXTkQbJYmhcjMhSgssUBDi3qdnREvShVl5ztORqQ7G9yYTtX1Vjrdwc73A19iBxOMwoUdFTUkDnNuGBhX7LAbDIK8RON5loYvMQoc13BrlbaJGm_4N_t', date: '2023-10-01', popularity: 95 },
+            { id: 2, name: 'Aerosensa 50 (Dozen)', category: 'Shuttles', price: 2499, oldPrice: 3299, rating: 5, reviews: 128, tags: ['-20%'], brand: 'Yonex', image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDWDYvU5Pn4JKszdxO93raB1JgVHoE4dNWqGqzPNDilqy69sRGmIchglq4_0yEtduVGaeDOdDkmsxlObzOhrizqqjERPP7JwTL3MNGeHK8AkJB1jJJrtL2oAIKIOyvFcIDOiOadcgQdWRBV1BzN8qIz0-fVwcXfLwH2BJab4zLMUTjTRB63bgyP_F2BKQS-HA4lIHshh783Y2LsxNgT4Cz1qwic-7amG5xuaAsgvpAJ3x2mt-3S15iGkbX6E6GrEqxBH_HKHU7S2YZe', date: '2023-11-15', popularity: 88 },
+            { id: 3, name: 'Power Cushion 65 Z', category: 'Shoes', price: 11999, rating: 4, reviews: 56, tags: [], brand: 'Yonex', image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBZFBsG8PZA1Sz2NgP_-d-qf1FZ9JBJdJSgRhz4dDigRSvBH6qUJIbnHRAJ2MRqX0f58pTLPVIdnSVyE9BJyDJgtovkspr_-N2aU9uhg_IKJ4zU3G9EuOPgXpH3EgIFjJJCHd8o_2bC-RSlE9l-5d4gyEdf5HqVXm9uueTlxNXpaUe2YB_CDtUh4eWtD0Sdzil_zkwM0NaCGFHlXttNkYVfz1ccDCR_EkFWZv8eYqbyh-qNkjt_hEELFOLnhS98Mq0NhlHue1T9IBiW', date: '2023-09-20', popularity: 82 },
+            { id: 4, name: 'Super Grap (3 Pack)', category: 'Accessories', price: 1099, rating: 5, reviews: 210, tags: [], brand: 'Yonex', image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAAU222fWSe-h3N1JX4NVkg8LK9_f6tq3ydboFJAIGPJXjxW4RMPJeu50Ps8IaO7BG8NiQflMIbYHsYV0XgixQIp0jBMDqZjnheaqGtdhREBcbVMPFg9xbqG42gvVMEvd6OoiXfwWZ2E8gk9yK6rO5JoXhu9k8P72VCotS8Gw6LKpLkd4a58GQ-s8pvejA3-i3KpFrPrSJC04VVrieL8B_ILE5edWnhwtxpIc3AQ7DC-7MzvYj_ys_xj8UNip7MpHvNqvtN3NA8P8k9', date: '2023-08-10', popularity: 99 },
+            { id: 5, name: 'Pro Tournament Bag', category: 'Bags', price: 7999, rating: 4, reviews: 15, tags: ['NEW'], brand: 'Yonex', image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCu-4R7zmNlfGbd6ORyr5huK0jVCsVRtfJmSezwALqspzLMfwfrjCXkhQ0MfGrKzFgBTPEQfzLqecp9_ipiKzAhYHyV86dhJyH4h5GOkBf3IjOwOL9j_hEHCTOHp2NmRq66KE-M8vglM4ArLPlMLfq6LHLO6klzO14PrrqBB54T5R06dwibmIc_Ufo-FPDPNNGJED44rmtcw0EGwV1kAiTuy0KTJrv0bjI3LF8k7QPuzuJqR1kgfczAdZfxq6D-3efQ7DEw3BRx19xq', date: '2024-01-05', popularity: 75 },
+            { id: 6, name: 'Performance Dry Tee', category: 'Apparel', price: 2999, rating: 4, reviews: 88, tags: [], brand: 'Li-Ning', image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBH9YKlvlvKvQ7K0bsFr8iCj-QBDGlA5JJ9PT7NdTnCZsH3IMe6mXzOSXGPKBfPFkoUmsRcXT2gjNew7WdNNPS8-vHbYfbnpz6yIKo_MaVesFqTM3E6hznLr8XsUf1k8cKA2BCeWpQ2m7-b28HkvJLMhnx8-qyjcyHeOIoPt5HoOeCdrxHWIi2qBc9Xm9hLlGVL1UzWw70iLgYyl_Jq5P9Hp86jtMp7nLS3KuWOmHhMPQrfSfAMjK7z8QO-q2OAqyib72bZGFzFdqer', date: '2023-12-12', popularity: 70 },
+            { id: 7, name: 'Nanoray 900', category: 'Rackets', price: 13499, rating: 5, reviews: 34, tags: [], brand: 'Yonex', image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC8piBI5qsKb9cBP_PAJOpdFpk40SqOGbk8kQqKRIEnVxNwXSLOrjCE2oTU---5ECp3SWH_QkRkoQpRBa1F62qKZACjk7n_CHnyC0ijGc57Je2UrNLO8eIMsIIYFIdXCiESzo9N6B56Wd5PZT1e1yZoHLj_PXTkQbJYmhcjMhSgssUBDi3qdnREvShVl5ztORqQ7G9yYTtX1Vjrdwc73A19iBxOMwoUdFTUkDnNuGBhX7LAbDIK8RON5loYvMQoc13BrlbaJGm_4N_t', date: '2023-07-01', popularity: 60 },
+            { id: 8, name: 'Mavis 350 (6 Pack)', category: 'Shuttles', price: 1299, rating: 3, reviews: 450, tags: ['SALE'], brand: 'Victor', image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDWDYvU5Pn4JKszdxO93raB1JgVHoE4dNWqGqzPNDilqy69sRGmIchglq4_0yEtduVGaeDOdDkmsxlObzOhrizqqjERPP7JwTL3MNGeHK8AkJB1jJJrtL2oAIKIOyvFcIDOiOadcgQdWRBV1BzN8qIz0-fVwcXfLwH2BJab4zLMUTjTRB63bgyP_F2BKQS-HA4lIHshh783Y2LsxNgT4Cz1qwic-7amG5xuaAsgvpAJ3x2mt-3S15iGkbX6E6GrEqxBH_HKHU7S2YZe', date: '2023-05-15', popularity: 85 },
+            { id: 9, name: 'S-Type Shoes', category: 'Shoes', price: 9999, rating: 4, reviews: 25, tags: [], brand: 'Victor', image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBZFBsG8PZA1Sz2NgP_-d-qf1FZ9JBJdJSgRhz4dDigRSvBH6qUJIbnHRAJ2MRqX0f58pTLPVIdnSVyE9BJyDJgtovkspr_-N2aU9uhg_IKJ4zU3G9EuOPgXpH3EgIFjJJCHd8o_2bC-RSlE9l-5d4gyEdf5HqVXm9uueTlxNXpaUe2YB_CDtUh4eWtD0Sdzil_zkwM0NaCGFHlXttNkYVfz1ccDCR_EkFWZv8eYqbyh-qNkjt_hEELFOLnhS98Mq0NhlHue1T9IBiW', date: '2023-11-01', popularity: 55 }
+        ];
+
+        let currentFilters = {
+            categories: [], // empty means 'all' or no extra filter
+            brands: [],
+            priceMin: null,
+            priceMax: null,
+            search: '',
+            sort: 'popularity'
+        };
+
+        const itemsPerPage = 6;
+        let currentPage = 1;
+
+        function init() {
+            renderProducts();
+            setupEventListeners();
+            initObservers();
+            initParallax();
+        }
+
+        function initObservers() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // Re-observe dynamic products
+            const gridObserver = new MutationObserver(() => {
+                document.querySelectorAll('.reveal:not(.active)').forEach(el => observer.observe(el));
+            });
+            gridObserver.observe(document.getElementById('product-grid'), { childList: true });
+        }
+
+        function initParallax() {
+            const heroContainer = document.getElementById('hero-parallax-container');
+            const heroBg = document.getElementById('hero-bg');
+
+            window.addEventListener('scroll', () => {
+                const scrolled = window.scrollY;
+                const containerTop = heroContainer.offsetTop;
+                const containerHeight = heroContainer.offsetHeight;
+
+                if (scrolled < containerTop + containerHeight) {
+                    const yPos = (scrolled - containerTop) * 0.4;
+                    heroBg.style.transform = `translateY(${yPos}px) scale(1.1)`;
+                }
+            });
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const resultCount = document.getElementById('result-count');
+            const filtered = filterProducts();
+
+            // Calculate Paginated
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const paginated = filtered.slice(start, end);
+
+            grid.innerHTML = '';
+
+            if (paginated.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-20 text-center">
+                        <span class="material-symbols-outlined text-6xl text-gray-300 mb-4">search_off</span>
+                        <h3 class="text-xl font-bold text-text-dark dark:text-white mb-2">No products found</h3>
+                        <p class="text-gray-500">Try adjusting your filters or search terms</p>
+                    </div>
+                `;
+            } else {
+                paginated.forEach(product => {
+                    const card = createProductCard(product);
+                    grid.appendChild(card);
+                });
+            }
+
+            const catText = currentFilters.categories.length > 0 ? ` in ${currentFilters.categories.join(', ')}` : ' in All Accessories';
+            resultCount.textContent = `Showing ${filtered.length} results${catText}${currentFilters.search ? ` for "${currentFilters.search}"` : ''}`;
+            renderActiveFilters();
+            renderPagination(filtered.length);
+        }
+
+        function filterProducts() {
+            let filtered = products.filter(p => {
+                // Category filter
+                const catMatch = currentFilters.categories.length === 0 || currentFilters.categories.includes(p.category);
+
+                // Brand filter
+                const brandMatch = currentFilters.brands.length === 0 || currentFilters.brands.includes(p.brand);
+
+                // Price filter
+                const minMatch = currentFilters.priceMin === null || p.price >= currentFilters.priceMin;
+                const maxMatch = currentFilters.priceMax === null || p.price <= currentFilters.priceMax;
+
+                // Search filter
+                const searchMatch = p.name.toLowerCase().includes(currentFilters.search.toLowerCase()) ||
+                    p.category.toLowerCase().includes(currentFilters.search.toLowerCase()) ||
+                    p.brand.toLowerCase().includes(currentFilters.search.toLowerCase());
+
+                return catMatch && brandMatch && minMatch && maxMatch && searchMatch;
+            });
+
+            // Sorting
+            switch (currentFilters.sort) {
+                case 'low-high':
+                    filtered.sort((a, b) => a.price - b.price);
+                    break;
+                case 'high-low':
+                    filtered.sort((a, b) => b.price - a.price);
+                    break;
+                case 'newest':
+                    filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
+                    break;
+                case 'popularity':
+                default:
+                    filtered.sort((a, b) => b.popularity - a.popularity);
+            }
+
+            return filtered;
+        }
+
+        function createProductCard(product) {
+            const div = document.createElement('div');
+            div.className = 'group bg-white dark:bg-[#1a2e22] rounded-3xl overflow-hidden card-shadow flex flex-col relative border border-transparent hover:border-primary/30 reveal tilt-card';
+
+            let tagsHtml = '';
+            product.tags.forEach(tag => {
+                const bgColor = tag.includes('%') || tag.includes('SALE') ? 'bg-red-500 text-white' :
+                    tag === 'NEW' ? 'bg-blue-500 text-white' : 'bg-primary text-text-dark';
+                tagsHtml += `<div class="absolute top-3 left-3 z-10 ${bgColor} text-xs font-bold px-2 py-1 rounded shadow-sm">${tag}</div>`;
+            });
+
+            const starsHtml = Array(5).fill(0).map((_, i) => `
+                <span class="material-symbols-outlined text-[16px] ${i < product.rating ? 'text-yellow-400' : 'text-gray-300'}">star</span>
+            `).join('');
+
+            div.innerHTML = `
+                ${tagsHtml}
+                <button class="absolute top-3 right-3 z-10 p-2 bg-white/80 dark:bg-black/40 rounded-full hover:bg-white dark:hover:bg-black/60 transition-colors">
+                    <span class="material-symbols-outlined text-[20px] text-gray-600 dark:text-gray-300">favorite</span>
+                </button>
+                <div class="h-64 overflow-hidden relative bg-gray-50 dark:bg-[#25382c] flex items-center justify-center p-6">
+                    <img alt="${product.name}" class="object-contain h-full w-full group-hover:scale-110 transition-transform duration-300 drop-shadow-xl" src="${product.image}" />
+                </div>
+                <div class="p-4 flex flex-col flex-1">
+                    <div class="mb-1 text-secondary-green dark:text-gray-400 text-xs font-semibold uppercase tracking-wide">${product.category} · ${product.brand}</div>
+                    <h3 class="text-text-dark dark:text-white font-bold text-lg leading-tight mb-2 group-hover:text-primary transition-colors">
+                        ${product.name}
+                    </h3>
+                    <div class="flex items-center gap-1 mb-3">
+                        ${starsHtml}
+                        <span class="text-xs text-gray-400 ml-1">(${product.reviews})</span>
+                    </div>
+                    <div class="mt-auto flex items-center justify-between">
+                        <div class="flex flex-col">
+                            ${product.oldPrice ? `<span class="text-xs text-gray-400 line-through">₹${product.oldPrice.toFixed(2)}</span>` : ''}
+                            <span class="text-xl font-bold text-text-dark dark:text-white">₹${product.price.toFixed(2)}</span>
+                        </div>
+                        <button onclick="addToCart(${product.id})" class="h-9 w-9 rounded-full bg-primary flex items-center justify-center text-text-dark hover:bg-[#25d660] active:scale-90 transition-all shadow-lg shadow-primary/30">
+                            <span class="material-symbols-outlined text-[20px]">add</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+            return div;
+        }
+
+        function renderActiveFilters() {
+            const container = document.getElementById('active-filters-container');
+            container.innerHTML = '';
+
+            const addTag = (label, onClear) => {
+                const tag = document.createElement('div');
+                tag.className = 'inline-flex items-center bg-white dark:bg-[#2a4032] border border-gray-200 dark:border-gray-700 rounded-full px-3 py-1 text-sm text-text-dark dark:text-white shadow-sm';
+                tag.innerHTML = `
+                    <span>${label}</span>
+                    <button class="ml-2 text-gray-400 hover:text-red-500 transition-colors">
+                        <span class="material-symbols-outlined text-[16px] block">close</span>
+                    </button>
+                `;
+                tag.querySelector('button').onclick = onClear;
+                container.appendChild(tag);
+            };
+
+            currentFilters.categories.forEach(cat => {
+                addTag(cat, () => {
+                    currentFilters.categories = currentFilters.categories.filter(c => c !== cat);
+                    updateCheckboxes();
+                    renderProducts();
+                });
+            });
+
+            currentFilters.brands.forEach(brand => {
+                addTag(brand, () => {
+                    currentFilters.brands = currentFilters.brands.filter(b => b !== brand);
+                    updateCheckboxes();
+                    renderProducts();
+                });
+            });
+
+            if (currentFilters.priceMin !== null || currentFilters.priceMax !== null) {
+                const label = `${currentFilters.priceMin || 0} - ${currentFilters.priceMax || 'Max'}`;
+                addTag(label, () => {
+                    currentFilters.priceMin = null;
+                    currentFilters.priceMax = null;
+                    document.getElementById('price-min').value = '';
+                    document.getElementById('price-max').value = '';
+                    renderProducts();
+                });
+            }
+
+            if (currentFilters.categories.length > 0 || currentFilters.brands.length > 0 || currentFilters.priceMin !== null || currentFilters.priceMax !== null) {
+                const clearAll = document.createElement('button');
+                clearAll.className = 'text-primary text-sm font-medium hover:underline px-2 transition-all';
+                clearAll.textContent = 'Clear all';
+                clearAll.onclick = () => {
+                    currentFilters.categories = [];
+                    currentFilters.brands = [];
+                    currentFilters.priceMin = null;
+                    currentFilters.priceMax = null;
+                    updateCheckboxes();
+                    document.getElementById('price-min').value = '';
+                    document.getElementById('price-max').value = '';
+                    renderProducts();
+                };
+                container.appendChild(clearAll);
+            }
+        }
+
+        function renderPagination(totalItems) {
+            const container = document.getElementById('pagination-container');
+            const totalPages = Math.ceil(totalItems / itemsPerPage);
+            container.innerHTML = '';
+
+            if (totalPages <= 1) return;
+
+            const prevBtn = document.createElement('button');
+            prevBtn.className = `flex items-center justify-center h-10 w-10 rounded-lg bg-white dark:bg-[#2a4032] border border-gray-200 dark:border-gray-700 text-text-dark dark:text-white hover:bg-gray-50 dark:hover:bg-[#354f3e] transition-colors ${currentPage === 1 ? 'opacity-50 cursor-not-allowed' : ''}`;
+            prevBtn.innerHTML = '<span class="material-symbols-outlined">chevron_left</span>';
+            prevBtn.onclick = () => { if (currentPage > 1) { currentPage--; renderProducts(); window.scrollTo({ top: 0, behavior: 'smooth' }); } };
+            container.appendChild(prevBtn);
+
+            for (let i = 1; i <= totalPages; i++) {
+                const pageBtn = document.createElement('button');
+                const isActive = i === currentPage;
+                pageBtn.className = `flex items-center justify-center h-10 w-10 rounded-lg font-bold transition-all ${isActive ? 'bg-primary text-text-dark shadow-lg shadow-primary/30' : 'bg-white dark:bg-[#2a4032] border border-gray-200 dark:border-gray-700 text-text-dark dark:text-white hover:bg-gray-50 dark:hover:bg-[#354f3e]'}`;
+                pageBtn.textContent = i;
+                pageBtn.onclick = () => { currentPage = i; renderProducts(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+                container.appendChild(pageBtn);
+            }
+
+            const nextBtn = document.createElement('button');
+            nextBtn.className = `flex items-center justify-center h-10 w-10 rounded-lg bg-white dark:bg-[#2a4032] border border-gray-200 dark:border-gray-700 text-text-dark dark:text-white hover:bg-gray-50 dark:hover:bg-[#354f3e] transition-colors ${currentPage === totalPages ? 'opacity-50 cursor-not-allowed' : ''}`;
+            nextBtn.innerHTML = '<span class="material-symbols-outlined">chevron_right</span>';
+            nextBtn.onclick = () => { if (currentPage < totalPages) { currentPage++; renderProducts(); window.scrollTo({ top: 0, behavior: 'smooth' }); } };
+            container.appendChild(nextBtn);
+        }
+
+        function updateCheckboxes() {
+            document.querySelectorAll('.category-filter').forEach(cb => {
+                if (cb.value === 'all') {
+                    cb.checked = currentFilters.categories.length === 0;
+                } else {
+                    cb.checked = currentFilters.categories.includes(cb.value);
+                }
+            });
+            document.querySelectorAll('.brand-filter').forEach(cb => {
+                cb.checked = currentFilters.brands.includes(cb.value);
+            });
+        }
+
+        function setupEventListeners() {
+            // Mobile toggle
+            const mobileBtn = document.getElementById('mobile-filter-btn');
+            const sidebar = document.getElementById('filter-sidebar');
+            const closeBtn = document.getElementById('close-filters');
+
+            mobileBtn.addEventListener('click', () => {
+                sidebar.classList.remove('hidden', '-translate-x-full');
+            });
+
+            closeBtn.addEventListener('click', () => {
+                sidebar.classList.add('-translate-x-full');
+                setTimeout(() => sidebar.classList.add('hidden'), 300);
+            });
+
+            // Hero button
+            document.getElementById('shop-now-btn').addEventListener('click', () => {
+                document.getElementById('product-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+
+            // Category filters
+            document.querySelectorAll('.category-filter').forEach(cb => {
+                cb.addEventListener('change', (e) => {
+                    if (e.target.value === 'all') {
+                        currentFilters.categories = [];
+                    } else {
+                        if (e.target.checked) {
+                            currentFilters.categories.push(e.target.value);
+                        } else {
+                            currentFilters.categories = currentFilters.categories.filter(c => c !== e.target.value);
+                        }
+                    }
+                    currentPage = 1;
+                    updateCheckboxes();
+                    renderProducts();
+                });
+            });
+
+            // Brand filters
+            document.querySelectorAll('.brand-filter').forEach(cb => {
+                cb.addEventListener('change', (e) => {
+                    if (e.target.checked) {
+                        currentFilters.brands.push(e.target.value);
+                    } else {
+                        currentFilters.brands = currentFilters.brands.filter(b => b !== e.target.value);
+                    }
+                    currentPage = 1;
+                    renderProducts();
+                });
+            });
+
+            // Price filters
+            document.getElementById('price-min').addEventListener('input', (e) => {
+                currentFilters.priceMin = e.target.value ? parseFloat(e.target.value) : null;
+                currentPage = 1;
+                renderProducts();
+            });
+            document.getElementById('price-max').addEventListener('input', (e) => {
+                currentFilters.priceMax = e.target.value ? parseFloat(e.target.value) : null;
+                currentPage = 1;
+                renderProducts();
+            });
+
+            // Sort filter
+            document.getElementById('sort-select').addEventListener('change', (e) => {
+                currentFilters.sort = e.target.value;
+                currentPage = 1;
+                renderProducts();
+            });
+
+            // Search filter
+            document.getElementById('search-input').addEventListener('input', (e) => {
+                currentFilters.search = e.target.value;
+                currentPage = 1;
+                renderProducts();
+            });
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            // Simple toast notification
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-8 right-8 z-[100] bg-secondary dark:bg-primary text-white dark:text-secondary px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3 animate-slide-up';
+            toast.innerHTML = `
+                <span class="material-symbols-outlined text-primary dark:text-secondary">check_circle</span>
+                <div>
+                    <p class="font-bold text-sm">${product.name} added to cart!</p>
+                    <p class="text-xs opacity-80">View your cart to checkout</p>
+                </div>
+            `;
+            document.body.appendChild(toast);
+
+            // Update cart badge
+            const badge = document.getElementById('cart-badge');
+            const current = parseInt(badge.textContent) || 0;
+            badge.textContent = current + 1;
+            badge.classList.remove('opacity-0');
+
+            setTimeout(() => {
+                toast.classList.add('animate-slide-down');
+                setTimeout(() => toast.remove(), 500);
+            }, 3000);
+        }
+
+        function setupTilt(card) {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
+            });
+        }
+
+        function initInteractions() {
+            // Scroll Progress
+            window.addEventListener('scroll', () => {
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolledWidth = (winScroll / height) * 100;
+                const progress = document.getElementById("scroll-progress");
+                if (progress) progress.style.width = scrolledWidth + "%";
+            });
+
+            // Magnet Buttons
+            const magnetBtns = document.querySelectorAll('.magnet-btn, button.bg-primary, a.bg-primary');
+            magnetBtns.forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = `translate(0px, 0px)`;
+                });
+            });
+        }
+
+        function initObservers() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        if (entry.target.classList.contains('tilt-card')) {
+                            setupTilt(entry.target);
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // Re-observe dynamic products
+            const gridObserver = new MutationObserver(() => {
+                document.querySelectorAll('.reveal:not(.active)').forEach(el => observer.observe(el));
+            });
+            gridObserver.observe(document.getElementById('product-grid'), { childList: true });
+        }
+
+        // Add some animations to the head
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .animate-fade-in {
+                animation: fadeIn 0.4s ease-out forwards;
+            }
+            @keyframes slideUp {
+                from { transform: translateY(100%); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+            @keyframes slideDown {
+                from { transform: translateY(0); opacity: 1; }
+                to { transform: translateY(100%); opacity: 0; }
+            }
+            .animate-slide-up {
+                animation: slideUp 0.3s ease-out forwards;
+            }
+            .animate-slide-down {
+                animation: slideDown 0.3s ease-in forwards;
+            }
+        `;
+        document.head.appendChild(style);
+
+        function init() {
+            renderProducts();
+            initObservers();
+            initParallax();
+            initInteractions();
+            setupEventListeners();
+        }
+
+        init();
+    </script>
+</body>
+
+</html>
